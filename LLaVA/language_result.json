@@ -1,0 +1,44 @@
+{
+  "run": {
+    "timestamp": "2026-08-11T02:38:42",
+    "tokenizer": "liuhaotian/llava-v1.5-7b",
+    "seq_len": 512,
+    "stride": 256,
+    "max_chars": 1000000
+  },
+  "corpus": {
+    "source": "wikitext-2-raw-v1:test via hf_hub_file",
+    "available_chars": 1291402,
+    "used_chars": 1000000,
+    "used_words": 187098,
+    "sha256": "ca8605617e644d4fb4bcd7cd6bd2a05a02934f1e075364de16b8101f14202f38"
+  },
+  "models": {
+    "base": {
+      "scored_tokens": 261622,
+      "total_tokens": 261623,
+      "seq_len": 512,
+      "stride": 256,
+      "mean_nll": 1.9680724822178364,
+      "perplexity": 7.156868194046776,
+      "model_reference": "liuhaotian/llava-v1.5-7b"
+    },
+    "stage2": {
+      "scored_tokens": 261622,
+      "total_tokens": 261623,
+      "seq_len": 512,
+      "stride": 256,
+      "mean_nll": 2.107074998064837,
+      "perplexity": 8.22415041300655,
+      "model_reference": "/home/seunghoon/codes/intern/LLaVA_2607/LLaVA/checkpoints/geometry_stage2"
+    }
+  },
+  "delta": {
+    "stage2_minus_base": 1.0672822189597735,
+    "relative_increase": 0.14912699102766203
+  },
+  "notes": [
+    "Absolute perplexity depends on the corpus and tokenizer; only the difference between the two models is interpretable. corpus.sha256 identifies the exact text scored.",
+    "base is llava-v1.5-7b, the checkpoint Stage 2 was trained from, so the delta isolates what Stage 1+2 cost rather than including LLaVA's own instruction tuning."
+  ]
+}
